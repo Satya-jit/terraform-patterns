@@ -1,0 +1,35 @@
+name: terraform-drift-check
+on:
+  schedule:
+    - cron: "30 1 * * *" # nightly 01:30 UTC
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [network, gke, data]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Init
+        working-directory: projects/${{ matrix.project }}
+        run: terraform init -input=false
+      - name: Refresh-only plan (drift check)
+        id: plan
+        working-directory: projects/${{ matrix.project }}
+        run: |
+          set +e
+          terraform plan -refresh-only -detailed-exitcode -no-color > drift.txt
+          echo "exitcode=$?" >> "$GITHUB_OUTPUT"
+      - name: Alert on drift
+        if: steps.plan.outputs.exitcode == '2'
+        run: |
+          echo "::warning::Drift detected in ${{ matrix.project }}"
+          cat projects/${{ matrix.project }}/drift.txt
+          # TODO: open an issue / post to Slack with drift.txt attached
+      - name: Fail on error
+        if: steps.plan.outputs.exitcode == '1'
+        run: exit 1

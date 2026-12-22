@@ -1,0 +1,15 @@
+# terraform-patterns
+
+One Terraform / OpenTofu pattern at a time: latest features, lifecycle rules,
+drift handling, and module design — each with working code and a short
+"when to use / when not to" note.
+
+## Patterns
+- [x] `patterns/drift-detection/` — scheduled `plan -refresh-only` in CI,
+      alerting on drift instead of discovering it during an apply
+- [ ] `patterns/lifecycle-rules/` — `ignore_changes`, `prevent_destroy`,
+      `create_before_destroy`, `replace_triggered_by`, and their traps
+- [ ] `patterns/import-and-removed/` — adopting existing infra with
+      `import` blocks, retiring resources with `removed` blocks
+- [ ] `patterns/terraform-test/` — native module tests with mock providers
+- [ ] `patterns/ephemeral-values/` — secrets that never land in state
