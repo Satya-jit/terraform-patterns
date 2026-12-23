@@ -7,7 +7,7 @@ drift handling, and module design — each with working code and a short
 ## Patterns
 - [x] `patterns/drift-detection/` — scheduled `plan -refresh-only` in CI,
       alerting on drift instead of discovering it during an apply
-- [ ] `patterns/lifecycle-rules/` — `ignore_changes`, `prevent_destroy`,
+- [x] `patterns/lifecycle-rules/` — `ignore_changes`, `prevent_destroy`,
       `create_before_destroy`, `replace_triggered_by`, and their traps
 - [ ] `patterns/import-and-removed/` — adopting existing infra with
       `import` blocks, retiring resources with `removed` blocks
