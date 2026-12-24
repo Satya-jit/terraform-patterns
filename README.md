@@ -9,7 +9,7 @@ drift handling, and module design — each with working code and a short
       alerting on drift instead of discovering it during an apply
 - [x] `patterns/lifecycle-rules/` — `ignore_changes`, `prevent_destroy`,
       `create_before_destroy`, `replace_triggered_by`, and their traps
-- [ ] `patterns/import-and-removed/` — adopting existing infra with
+- [x] `patterns/import-and-removed/` — adopting existing infra with
       `import` blocks, retiring resources with `removed` blocks
 - [ ] `patterns/terraform-test/` — native module tests with mock providers
 - [ ] `patterns/ephemeral-values/` — secrets that never land in state
