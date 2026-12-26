@@ -12,4 +12,4 @@ drift handling, and module design — each with working code and a short
 - [x] `patterns/import-and-removed/` — adopting existing infra with
       `import` blocks, retiring resources with `removed` blocks
 - [x] `patterns/terraform-test/` — native module tests with mock providers
-- [ ] `patterns/ephemeral-values/` — secrets that never land in state
+- [x] `patterns/ephemeral-values/` — secrets that never land in state
