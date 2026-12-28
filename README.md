@@ -13,3 +13,5 @@ drift handling, and module design — each with working code and a short
       `import` blocks, retiring resources with `removed` blocks
 - [x] `patterns/terraform-test/` — native module tests with mock providers
 - [x] `patterns/ephemeral-values/` — secrets that never land in state
+- [x] `patterns/check-blocks/` — warn vs block: check blocks,
+      preconditions and variable validation, and which job each does
