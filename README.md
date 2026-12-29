@@ -15,3 +15,5 @@ drift handling, and module design — each with working code and a short
 - [x] `patterns/ephemeral-values/` — secrets that never land in state
 - [x] `patterns/check-blocks/` — warn vs block: check blocks,
       preconditions and variable validation, and which job each does
+- [x] `patterns/moved-blocks/` — rename or relocate resources
+      without destroy/recreate, and when it's safe to delete the block
