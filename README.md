@@ -17,3 +17,5 @@ drift handling, and module design — each with working code and a short
       preconditions and variable validation, and which job each does
 - [x] `patterns/moved-blocks/` — rename or relocate resources
       without destroy/recreate, and when it's safe to delete the block
+- [x] `patterns/module-inputs/` — object inputs with `optional()`
+      defaults, `nullable = false`, and validation at the boundary
